@@ -1,0 +1,20 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Mean Abs Error for $(V, V^{sym})$}}{8}{figure.caption.5}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Max Abs Error for $(V, V^{sym})$}}{8}{figure.caption.6}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Absolute Error distribution for $(V, V^{sym})$}}{9}{figure.caption.7}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Mean Abs Error for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ }}{10}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Max Abs Error for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ }}{10}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Si Abs Error for $(V_{\mathrm {ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm {ref}}^{(h),\mathrm {sym}}, V^{(h),\mathrm {sym}})$ ($ISO = 0.0003\,\mathrm {eV}$).}}{11}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces CuCl Abs Error for $(V_{\mathrm {ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm {ref}}^{(h),\mathrm {sym}}, V^{(h),\mathrm {sym}})$ ($ISO = 0.0015\,\mathrm {eV}$).}}{12}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Graphene Abs Error for $(V_{\mathrm {ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm {ref}}^{(h),\mathrm {sym}}, V^{(h),\mathrm {sym}})$ ($ISO = 0.009\,\mathrm {eV}$).}}{12}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Mean Abs Error for $(V_{ref}^{(d)}, V^{(d)})$ and $(V_{ref}^{(d), sym}, V^{(d),sym})$ }}{13}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Max Abs Error for $(V_{ref}^{(d)}, V^{(d)})$ and $(V_{ref}^{(d), sym}, V^{(d),sym})$ }}{14}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Errors for $(V, V^{sym})$ and $(V^{disp}, V^{disp, sym})$}}{14}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Absolute Error distribution for $(V^{disp}, V^{disp, sym})$}}{15}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Max Abs Error $(V, V^{sym})$ and $(V^{disp}, V^{disp, sym})$}}{15}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Abs Error $(V^{disp}, V^{disp, sym}) \ ISO = 0.0035\ eV$ }}{16}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces q-averaged coupling matrix $|g_{sqMM}|$ for each k-point mesh, $\Gamma $ shifted (top) and $\Gamma $ centered (bottom) series, ordered sparsest to densest.}}{21}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Structure of the coupling matrix. Left, the full $234 \times 234$ matrix with supercell replicas $(i,j)$ labelled. Right, the $(0,0)$ unit cell block with orbital character labelled for both sublattice atoms.}}{22}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Absolute difference between each mesh and the densest mesh in its series, $\Gamma $ shifted (top) and $\Gamma $ centered (bottom). The colour scale is restricted to the top decile of entries.}}{23}{figure.caption.24}%

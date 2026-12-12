@@ -1,0 +1,1154 @@
+% \documentclass[a4paper,twoside,12pt]{article}
+\documentclass[a4paper,twoside,12pt]{report}
+% Richard Klein (2020)
+
+% Include Packages
+%\usepackage[a4paper,inner=3.5cm,outer=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}  % Set page margins
+\usepackage{fullpage}
+\usepackage{float}                  % Allows 'Here and Only Here' [H] for Floats
+\usepackage{url}                    % \url{} command
+\usepackage{charter}                  % Set font to Times
+\usepackage{graphicx}               % \includegraphics
+\usepackage{subcaption}  
+%\usepackage{subfigure}              % Allow subfigures
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsmath} 
+\usepackage{booktabs}
+\usepackage{tabu,multirow}
+\usepackage{xcolor}
+\definecolor{darkgreen}{rgb}{0.23,0.48,0.34}
+\usepackage{braket}
+\usepackage[parfill]{parskip}
+
+\setlength{\parindent}{0pt}
+% \setlength{\parskip}{6pt}
+
+% Allow numbering \subsub
+\setcounter{secnumdepth}{3}
+\raggedbottom
+
+% equations
+\setlength{\abovedisplayskip}{10pt} % Sets space above
+\setlength{\belowdisplayskip}{10pt} % Sets space below
+
+% Referencing
+% Provides \Vref and \vref to indicate where a reference is.
+\usepackage{varioref} 
+% Hyperlinks references
+\usepackage[bookmarks=true,bookmarksopen=true]{hyperref} 
+% Provides \Cref, \cref, \Vref, \vref to include the type of reference: fig/eqn/tbl
+\usepackage{cleveref} 
+% Setup Hyperref
+\hypersetup{
+  colorlinks   = true,              %Colours links instead of ugly boxes
+  urlcolor     = blue,              %Colour for external hyperlinks
+  linkcolor    = blue,              %Colour of internal links
+  citecolor    = blue                %Colour of citations
+}
+% Names for Clever Ref
+\crefname{table}{table}{tables}
+\Crefname{table}{Table}{Tables}
+\crefname{figure}{figure}{figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{equation}{equations}
+\Crefname{equation}{Equation}{Equations}
+
+% Wits Citation Style
+\usepackage{natbib} \input{natbib-add}
+\bibliographystyle{named-wits}
+\bibpunct{[}{]}{;}{a}{}{}  % to get correct punctuation for bibliography
+\setlength{\skip\footins}{1.5cm}
+\newcommand{\citets}[1]{\citeauthor{#1}'s \citeyearpar{#1}}
+\renewcommand\bibname{References}  
+
+% subfigure ((a)) fix
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand\thesubfigure{(\alph{subfigure})}
+
+\pagestyle{headings}
+
+\pagestyle{plain}
+\pagenumbering{roman}
+
+\renewenvironment{abstract}{\ \vfill\begin{center}\textbf{Abstract}\end{center}\addcontentsline{toc}{section}{Abstract}}{\vfill\vfill\newpage}
+\newenvironment{declaration}{\ \vfill\begin{center}\textbf{Declaration}\end{center}\addcontentsline{toc}{section}{Declaration}}{\vfill\vfill\newpage}
+\newenvironment{acknowledgements}{\ \vfill\begin{center}\textbf{Acknowledgements}\end{center}\addcontentsline{toc}{section}{Acknowledgements}}{\vfill\vfill\newpage}
+
+
+\begin{document}
+\onecolumn
+\thispagestyle{empty}
+
+\setcounter{page}{0}
+\addcontentsline{toc}{chapter}{Preface}
+\ 
+\begin{center}
+\vfill
+ \large \textsc{Implementation of Electron-Phonon Coupling in Density Functional Theory}
+\vfill
+
+\includegraphics[width=10cm]{images/wits-high.png}
+
+\vfill
+  {
+  % \huge \bf \textsc{GPAW: From Electron-Phonon Coupling to Raman Spectra}\\
+%   \large Subtitle\\[20pt]
+  \vspace{8pt}
+  % \large{Research Proposal}\\
+  % \vspace{8pt}
+  % \large School of Physics\\
+  % \large University of the Witwatersrand, Johanesburg\\
+  % \large South Africa\\[20pt]
+
+  \normalsize
+  Tshepo Nkambule (1611821)\\[20pt]
+  Supervisor: Dr Robert Warmbier\\[10pt]
+  \today
+  }
+  
+  \small{Research Thesis - Master of Science}\\
+\end{center}
+\vfill
+\newpage
+
+\pagestyle{plain}
+\setcounter{page}{1}
+
+%\phantomsection
+% \begin{abstract}
+% The abstract
+% \end{abstract}
+
+%\phantomsection
+%\begin{declaration}
+%I, Tshepo Nkambule, hereby declare the contents of this research proposal to be my %own work.
+%This proposal is submitted for the degree of Master of Science in Physics at the %University of the Witwatersrand.
+%This work has not been submitted to any other University, or for any other degree.
+%\end{declaration}
+
+% \phantomsection
+% \begin{acknowledgements}
+% Thanks World.
+% \end{acknowledgements}
+
+
+%\phantomsection
+%\addcontentsline{toc}{section}{Table of Contents}
+\setcounter{tocdepth}{3}
+\tableofcontents
+\newpage
+% \newpage
+%\phantomsection
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+% \newpage
+%\phantomsection
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+% \newpage
+\pagenumbering{arabic}
+
+%\chapter{}
+\chapter{Introduction}
+
+\chapter{Background}
+% \section{Background}
+
+
+\chapter{Results}
+\section{Symmetry}
+\label{sec:symmetry}
+Consider the set of points $\{(1,2), (-1,2)\}$ in two dimensional Cartesian
+space. Reflecting each point about the $y$-axis gives the mapping
+$(1,2) \to (-1,2)$ and $(-1,2) \to (1,2)$. Although the individual points have
+moved, the set as a whole is unchanged, every transformed point lands on a
+point that already existed in the set. When a transformation maps a set of
+points onto itself, the set is symmetric under that
+transformation. The same idea applies to atomic configurations, where the atom
+positions form a set of points in three dimensional space.
+
+This section presents the explicit point group symmetry enforcement procedures
+applied in this work and the resulting numerical and physical behaviour. All
+symmetries used for symmetrization are first derived from the equilibrium atom
+configuration. Displacements are applied along the cardinal axes only, each
+atom being displaced in the positive and negative $x$, $y$ and $z$ directions,
+so that the displacement directions are the six signed Cartesian axes.
+Subsequently, only symmetry operations that map each of these axes onto another
+signed Cartesian axis are retained, that is, operations composed of axis
+permutations and sign changes. Operations mapping an axis onto a linear
+combination of axes are excluded, as configurations displaced along such
+directions do not exist in the calculation. The retained symmetries are then
+tested on displaced configurations, and only those that remain valid are
+applied, ensuring that symmetrization in displaced configurations maintains
+physical consistency.
+
+The study is conducted on three samples, Silicon in the diamond structure,
+Copper Chloride (CuCl) in the zincblende structure, and Graphene as a two
+dimensional material, chosen so that the procedure can be assessed across
+covalent, ionic and two dimensional bonding environments, and because their
+symmetry properties and $\Gamma$-point phonon frequencies are well established.
+
+\subsection{Symmetry Operations}
+
+A symmetry operation is a transformation such as a rotation, reflection or axis permutation, represented by a $3 \times 3$ matrix, that when applied to an atom in a configuration maps the atom to an already existing atom position within the configuration. The equilibrium set
+of symmetry operations $\boldsymbol{S}^{eq}$ is a consequence of the geometry of the configuration.
+
+\subsection{Symmetries}
+A symmetry is an atom to atom mapping that is induced by a particular symmetry operation. For atoms $\alpha$ and $\beta$ with positions $\boldsymbol{r}_{\alpha}$ and $\boldsymbol{r}_{\beta}$ if there is a symmetry operation $\boldsymbol{R}$ such that $\boldsymbol{r}_\alpha = \boldsymbol{r}_\beta \boldsymbol{R}$ atom $\alpha$ is the mirror image of atom $\beta$ under $\boldsymbol{R}$ .
+
+\begin{equation}
+    \beta \xrightarrow{\boldsymbol{R}} \alpha 
+\label{eq:atom_mapping_eq}
+\end{equation}
+
+In the equilibrium configuration every symmetry operation induces an atom mapping as all operations map the set of atomic positions onto itself. For displaced configurations, only those mappings that remain valid are retained, thus the set of valid symmetry operations in a displaced configuration is a subset of $\boldsymbol{S}^{eq}$ 
+
+\begin{equation}
+\boldsymbol{S}^{disp} 
+= \left\{ \boldsymbol{R} \in \boldsymbol{S}^{eq} \;\middle|\; 
+\text{The atom mapping remains valid under displacement} \right\}
+\label{eq:symmetry_operations_set_displaced}
+\end{equation}
+
+Similarly for a displaced configuration the displaced atom mapping can be represented as  
+
+\begin{equation}
+    \beta_{\pm, axis} \xrightarrow{\boldsymbol{R}} \alpha_{\pm, axis} 
+\label{eq:atom_mapping_disp}
+\end{equation}
+
+The atom mapping in Eqs.~\eqref{eq:atom_mapping_eq} and ~\eqref{eq:atom_mapping_disp} can then be used to symmetrize observables that obey symmetry. For an observable $O$ we symmetrize it by replacing its original value with the average of its values under all symmetry related configurations. 
+
+\begin{equation}
+    O_\alpha^{\rm sym} = \frac{1}{|\boldsymbol{S}^\alpha|} \sum_{\boldsymbol{R} \in \boldsymbol{S}^\alpha} 
+    O\big(\beta \,|\, \beta \xrightarrow{\boldsymbol{R}} \alpha \big)
+\label{eq:observable_symmetrization}
+\end{equation}
+
+\begin{itemize}
+    % \item \(O_\alpha\) is the original value of the observable on atom \(\alpha\),  
+    \item \(O_\alpha^{\rm sym}\) is the symmetrized value of the observable on atom \(\alpha\),  
+    \item \(\boldsymbol{S}^\alpha \) is the subset of symmetry operations that map some atom $\beta$ onto \(\alpha\),    
+    \item \(O(\beta \,|\, \beta \xrightarrow{\boldsymbol{R}} \alpha)\) denotes the observable on the atom \(\beta\) that is mapped to \(\alpha\) under \(\boldsymbol{R}\).  
+\end{itemize}
+
+if $\boldsymbol{S}^{\alpha} = \{\boldsymbol{R}_1, \boldsymbol{R}_2, \boldsymbol{R}_3 \}$ with symmetries $\alpha \xrightarrow{\boldsymbol{R}_1} \alpha$, $\beta \xrightarrow{\boldsymbol{R}_2} \alpha$ and $\gamma \xrightarrow{\boldsymbol{R}_3} \alpha$ then Eq.~\eqref{eq:observable_symmetrization} yields $ \frac{1}{3} \Big( O(\alpha) +O(\beta) + O(\gamma) \Big)$ 
+
+For observables represented on a real space grid, where each grid point is identified by an index triplet $(i,j, k)$. A symmetry operation that acts on an atom position, equivalently acts on its associated grid point and maps it to a symmetry related grid point. The action of symmetry operation $\boldsymbol{R}$ on a grid point is as follows
+
+\begin{equation}
+    (i, j, k) \xrightarrow{\boldsymbol{R}} (i', j', k') \, \, mod \, \, (N_x, N_y, N_z) 
+    \label{eq:operator_on_grid}
+\end{equation}
+
+where $(N_x, N_y, N_z)$ are the grid dimensions. Considering Eq.~\eqref{eq:operator_on_grid} over the whole grid a one to one mapping between grid points is obtained, therefore $\boldsymbol{R}$ induces a particular permutation of the grid index. Thus a symmetrized form of a grid based observable can be represented as 
+
+\begin{equation}
+    O_\alpha^{\rm sym} = \frac{1}{|\boldsymbol{S}^\alpha|} \sum_{\boldsymbol{R} \in \boldsymbol{S}^\alpha} 
+    \mathcal{P}_{\boldsymbol{R}} \boldsymbol{[}O\big(\beta \,|\, \beta \xrightarrow{\boldsymbol{R}} \alpha \big) \boldsymbol{]}
+\label{eq:grid_observable_symmetrization}
+\end{equation}
+
+where $\mathcal{P}_{\boldsymbol{R}}$ is the grid index permutation induced by $\boldsymbol{R}$.
+
+
+\subsection{Potential Symmetrization}
+The potential in \textbf{GPAW} is represented on a real space grid. This leads to a trade off when performing computations between using a fine grid for accurate values and reasonable time taken for computations. By constructing mappings of the potential under various symmetry operators in accordance with Eq.~\eqref{eq:grid_observable_symmetrization}, we examine whether accurate potential values can be achieved without employing excessively fine real space grids.
+
+It should be noted that \textbf{GPAW} does not use the input grid spacing $h$
+exactly as specified. The real space grid is constrained such that the number
+of grid points along each periodic cell axis must be divisible by four. For a
+cell of length $L$ along a given axis, \textbf{GPAW} selects the number of grid
+points $N$ as the multiple of four closest to $\frac{L}{h}$, and the effective
+grid spacing follows as $h_{eff} = \frac{L}{N}$. Along non periodic directions
+the values at the cell boundaries are fixed at zero and only the $N - 1$
+interior points are stored, as is the case for the out of plane vacuum
+direction of the Graphene configuration. Since $N$ changes in discrete steps of
+four, distinct input values of $h$ can resolve to the same grid. The CuCl and
+Si configurations share similar cell dimensions and therefore resolve to
+identical grids for all input values of $h$. For these configurations the
+inputs $h = 0.19$~\AA{} and $h = 0.20$~\AA{} both resolve to a
+$48 \times 48 \times 48$ grid, and $h = 0.22$~\AA{} resolves to the same
+$44 \times 44 \times 44$ grid as $h = 0.21$~\AA, thus only one input from each
+such pair is retained. Although no such collisions occur for the Graphene
+configuration due to its differing cell dimensions, the inputs $h = 0.19$~\AA{}
+and $h = 0.22$~\AA{} were omitted for Graphene as well, such that all three
+configurations are computed on a common set of input grid spacings (See
+Tab.~\ref{tab:grid_spacing}).
+
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$h$ (Å) & Grid Dimensions (CuCl \& Si) & Grid Dimensions (Graphene) \\
+\midrule
+0.12 & $80 \times 80 \times 80$ & $52 \times 52 \times 251$ \\
+0.13 & $72 \times 72 \times 72$ & $48 \times 48 \times 231$  \\
+0.14 & $68 \times 68 \times 68$ & $44 \times 44 \times 215$ \\
+0.15 & $64 \times 64 \times 64$ & $44 \times 44 \times 199$ \\
+0.16 & $60 \times 60 \times 60$ & $40 \times 40 \times 187$ \\
+0.17 & $56 \times 56 \times 56$ & $36 \times 36 \times 175$\\
+0.18 & $52 \times 52 \times 52$ & $36 \times 36 \times 167$ \\
+0.20 & $48 \times 48 \times 48$ & $32 \times 32 \times 147$ \\
+0.21 & $44 \times 44 \times 44$ & $32 \times 32 \times 143$ \\
+0.23 & $40 \times 40 \times 40$ & $28 \times 28 \times 131$ \\
+\bottomrule
+\end{tabular}
+\caption{Grid spacing and associated dimensions}
+\label{tab:grid_spacing}
+\end{table}
+
+Another parameter that \textbf{GPAW} does not use exactly as specified is the electron
+density convergence tolerance, which we will denote as $d$. This parameter is
+the tolerance of the density criterion used to terminate the self consistent
+field cycle. In each iteration GPAW evaluates the change in the electron
+density as the integrated absolute difference between the densities of
+successive iterations, normalized per valence electron,
+\begin{equation}
+    \Delta n = \frac{1}{N_e} \int \left| n_i(\mathbf{r}) - n_{i-1}(\mathbf{r}) \right| \, d\mathbf{r}
+    \label{eq:density_criterion}
+\end{equation}
+where $N_e$ is the number of valence electrons and $n_i(\mathbf{r})$ is the
+electron density at iteration $i$. The density criterion is satisfied when
+$\Delta n < d$. Since GPAW employs a multi criteria termination scheme in
+which the density criterion is checked alongside criteria on the energy and
+the wave functions, the cycle only terminates once all criteria are met.
+
+
+\subsubsection{Equilibrium Potential}
+The grid spacing parameter $h$ is varied to transition from a fine to a progressively coarser grid. For each value of $h$ the mean absolute error and the maximum absolute error between $(V, V^{sym})$ were evaluated. 
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.1\linewidth]{images/symmetry_all/mean_abs_error_same_grid.png}}
+    \caption{Mean Abs Error for $(V, V^{sym})$}
+    \label{fig:mean_abs_error_eq_potential_same_grid}
+\end{figure}
+
+From Fig.~\ref{fig:mean_abs_error_eq_potential_same_grid} the mean absolute
+error for all three samples grows monotonically as the grid is coarsened,
+which shows that the discrepancy between $V$ and $V^{sym}$ is governed by
+grid resolution. However a residual numerical error remains even at high
+resolutions which reflects intrinsic limitations of grid based approaches.
+While the trend is common in all three samples, the magnitude differs, the
+error values for Si and CuCl are of comparable magnitude, whereas the errors
+for Graphene are an order of magnitude larger across the range of grid
+spacings. Since the deviation between $V$ and $V^{sym}$ measures the
+amplitude of the symmetry violating numerical noise in the potential, this
+indicates that the Graphene potential is intrinsically noisier at a given
+grid spacing.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.1\linewidth]{images/symmetry_all/max_abs_error_same_grid.png}}
+    \caption{Max Abs Error for $(V, V^{sym})$}
+    \label{fig:max_abs_error_eq_potential_same_grid}
+\end{figure}
+
+The maximum absolute error also increases as the grid is coarsened for all
+three samples, though unlike the mean it does not do so smoothly, as it is
+dominated by the single largest local discrepancy on the grid, occurring in
+high gradient regions. For the Si and CuCl samples, pronounced drops in the
+maximum absolute error occur at $h = 0.16$~\AA{} and $h = 0.20$~\AA, with a
+weaker signature at $h = 0.13$~\AA. These are precisely the grids whose dimensions (72, 60 and 48 points per axis) are divisible by three and are therefore commensurate with the
+$3 \times 3 \times 3$ supercell used. On a
+commensurate grid each primitive cell contains an integer number of grid
+points, such that every translationally equivalent atom is surrounded by an
+identical arrangement of grid points and the grid induced error is
+reproduced identically at symmetry related positions. The worst case
+discrepancy between $V$ and $V^{sym}$ is consequently suppressed. On
+incommensurate grids, equivalent atoms sit at differing positions relative to
+their local grid points, the high gradient regions are sampled
+inconsistently, and the maximum discrepancy increases. The mean absolute
+error is largely insensitive to this alignment as it averages over the
+entire grid. No corresponding drops are observed for the Graphene sample,
+although its in plane grid dimensions are commensurate with the
+$3 \times 3 \times 1$ supercell at $h = 0.13$, $0.17$ and $0.18$~\AA. Two
+factors suppress the effect. Along the non periodic out of plane direction
+the number of grid points varies irregularly with $h$, such that the
+alignment of the atomic plane with the grid never repeats and in plane
+commensurability alone does not reproduce identical atomic environments.
+More significantly, the maximum absolute error for Graphene is an order of
+magnitude larger than that in the bulk samples, consistent with the intrinsically
+noisier Graphene potential established above, and this dominant noise
+amplitude masks any commensurability effect entirely.
+
+% The maximum absolute error fluctuates randomly with $h$, as it is dominated by the single largest local discrepancy on the grid, occurring in high gradient regions. We also examine the distribution of the absolute error using a 3D histogram as shown below.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/eq_2d_heatmap_combined.png}
+    \caption{Absolute Error distribution for $(V, V^{sym})$}
+    \label{fig:mean_abs_error_eq_2d_heatmap}
+\end{figure}
+
+In Fig.~\ref{fig:mean_abs_error_eq_2d_heatmap} for tight grid spacings the
+absolute error for the vast majority of grid points is concentrated in the
+lowest bins for all three samples, as seen by the bright band at the bottom
+of each panel which persists across the entire range of $h$. As the grid is
+coarsened the distribution broadens, the occupation extends into
+progressively higher error bins, reflecting a degradation in accuracy across
+a larger fraction of the grid. The values near the maximum absolute error
+are very few, appearing as sparsely populated bins with counts of order one
+to ten at the top of each panel.
+
+For Si and CuCl the columns at $h = 0.16$~\AA{} and $h = 0.20$~\AA{} exhibit
+visibly shortened tails relative to their neighboring grid spacings,
+consistent with the suppression of the maximum absolute error on grids
+commensurate with the supercell discussed above. The Graphene distribution
+differs from the two bulk samples in both magnitude and shape, its
+occupation extends into error bins an order of magnitude higher, and the
+decay of occupation with increasing error is more gradual, lacking the sharp
+separation between a densely occupied low error band and a sparse tail. This
+is consistent with the intrinsically noisier Graphene potential, elevated
+errors are not confined to a small number of poorly resolved points but are
+distributed broadly across the grid.
+
+To further examine the effects of symmetrization on the equilibrium potential, we take a reference potential 
+\(V_{\text{ref}}\) from the finest grid ($h = 0.12$ Å) and downsample it onto a coarse grid using a Fast Fourier Transform based interpolation, this yields $V_{{ref}}^{(h)}$. We then evaluate the mean and maximum absolute errors for the unsymmetrized $(V_{{ref}}^{(h)}, V^{(h)})$, 
+and for the symmetrized potentials, $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ as shown in Fig.~\ref{fig:eq_potential_inter_grid} 
+
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[t]{0.49\textwidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{images/symmetry/mean_abs_error_inter_grid.png} % slight zoom
+%         \label{fig:img1}
+%     \end{subfigure}
+%     \hfill
+%     \begin{subfigure}[t]{0.49\textwidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{images/symmetry/max_abs_error_inter_grid.png} % slight zoom
+%         \label{fig:img2}
+%     \end{subfigure}
+%     \caption{Errors for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ }
+%     \label{fig:eq_potential_inter_grid}
+% \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/mean_abs_error_inter_grid.png}
+    \caption{Mean Abs Error for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ }
+    \label{fig:eq_potential_inter_grid}
+\end{figure}
+
+Both the unsymmetrized and symmetrized potentials converge toward the
+reference as the grid is refined, with the symmetrized potential lying below
+its unsymmetrized counterpart at every grid spacing and for every sample.
+Symmetrization averages over symmetry related grid points and thereby
+suppresses the local fluctuations and numerical noise that separate a coarse
+grid potential from the reference. How much is gained from this varies
+strongly between the samples. Si and CuCl show only a modest reduction, while
+for Graphene the symmetrized error falls to roughly a third of the
+unsymmetrized value across the full range of grid spacings. This mirrors the
+analysis of $(V, V^{sym})$ in Figs.~\ref{fig:mean_abs_error_eq_potential_same_grid}
+and \ref{fig:mean_abs_error_eq_2d_heatmap}, the Graphene potential contains a
+much larger grid induced asymmetric noise component, and it is this component
+that symmetrization suppresses. Since the asymmetric noise is uncorrelated
+between grids of different spacing, suppressing it in both the coarse and
+reference potentials leaves the smoother symmetric parts, which agree well
+across grids. For Si and CuCl there is little such noise to remove in the
+first place, and the improvement is correspondingly small.
+% For both unsymmetrized and symmetrized potentials, the 
+% mean absolute error decreases as the grid spacing $h$ becomes finer, indicating that finer grids reduce 
+% overall discrepancies with the reference potential. The symmetrized potential consistently shows
+% lower errors than the unsymmetrized one at the same grid spacing, this is because symmetrization acts as an averaging procedure that reduces local fluctuations and numerical noise.
+
+% The maximum absolute error also increases with coarser grids, but here it is not random like in
+% the pointwise comparison. This is a consequence of the error being dominated by systematic differences introduced 
+% by interpolating the reference potential onto coarser grids, rather than by individual high gradient grid points. Furthermore the maximum absolute error for unsymmetrized and symmetrized potential are identical. This is to be expected as the maximum absolute error at symmetry related points is the same, therefore averaging them yields the same value.  Although interpolation adds numerical noise, it is negligible and the overall trend does not change.
+
+% symmetry based potential reconstruction can be leveraged to accelerate computations and enhance numerical accuracy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/max_abs_error_inter_grid.png}
+    \caption{Max Abs Error for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ }
+    \label{fig:eq_potential_max_abs_error_inter_grid}
+\end{figure}
+
+Fig.~\ref{fig:eq_potential_max_abs_error_inter_grid} shows the maximum absolute error for the
+unsymmetrized and symmetrized potentials against the interpolated reference.
+For Si and CuCl the two curves nearly coincide over most of the range, both
+exhibiting the non monotonic behaviour discussed previously with dips at the
+grid spacings commensurate with the supercell. The maximum absolute error is
+largely unchanged by symmetrization for these samples, as the maximum occurs
+at symmetry related points where the error takes the same value, so averaging
+over them leaves the maximum unaltered. The curves separate only
+at the coarsest grid spacings, most visibly for Si at $h = 0.23$~\AA.
+
+For Graphene the two curves are strongly separated across the entire range,
+symmetrization reduces the maximum absolute error to roughly a third of its
+unsymmetrized value. Unlike the bulk samples, where the largest errors sit on
+symmetry related points and survive the averaging, the largest errors in the
+Graphene potential are asymmetric and are therefore suppressed by
+symmetrization. This is consistent with the substantially larger asymmetric
+noise component of the Graphene potential established earlier, which
+symmetrization is able to remove.
+
+It is also imperative to comprehend where pointwise errors are spatially distributed within a configuration.  To examine this we use \textbf{VESTA} isosurface visualization of the pointwise absolute error at $h = 0.13$ Å for $(V_{{ref}}^{(h)}, V^{(h)})$ and $(V_{{ref}}^{(h),sym}, V^{(h),sym})$ across the three samples.
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_si_h_0.13_0z-_abs_unsym_unsym_err_inter_cropped.png}
+        \caption{Unsymmetrized}
+        \label{fig:img1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_si_h_0.13_0z-_abs_sym_sym_err_inter_cropped.png}
+        \caption{Symmetrized}
+        \label{fig:img2}
+    \end{subfigure}
+
+    \caption{Si Abs Error for $(V_{\mathrm{ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm{ref}}^{(h),\mathrm{sym}}, V^{(h),\mathrm{sym}})$ ($ISO = 0.0003\,\mathrm{eV}$).}
+    \label{fig:eq_vesta_grid_si}
+\end{figure}
+
+From Fig.~\ref{fig:eq_vesta_grid_si} the unsymmetrized view shows the error is concentrated around the atomic sites, where the potential varies most rapidly and the grid struggles to resolve the sharp variations, together with scattered artifacts distributed
+throughout. These distributed features arise from long range interactions, in which the potential at a grid point is influenced by distant atomic sites. In the symmetrized view, the error is reduced, the
+dense envelopes around the atoms are contracted, and the scattered artifacts away from the atomic sites are largely removed. This demonstrates that symmetrization suppresses both the local
+error around the atomic cores and the broader non local artifacts.
+
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_cucl_h_0.13_0z-_abs_unsym_unsym_err_inter_cropped.png}
+        \caption{Unsymmetrized}
+        \label{fig:img1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_cucl_h_0.13_0z-_abs_sym_sym_err_inter_cropped.png}
+        \caption{Symmetrized}
+        \label{fig:img2}
+    \end{subfigure}
+
+    \caption{CuCl Abs Error for $(V_{\mathrm{ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm{ref}}^{(h),\mathrm{sym}}, V^{(h),\mathrm{sym}})$ ($ISO = 0.0015\,\mathrm{eV}$).}
+    \label{fig:eq_vesta_grid_cucl}
+\end{figure}
+
+Similarily for CuCl (See Fig.~\ref{fig:eq_vesta_grid_cucl}) the error also
+concentrates around the atomic sites and non local artifacts arising from
+long range interactions are present. Notably, these non local artifacts are
+more pronounced in CuCl, which is expected given the stronger and more
+extended electrostatic interactions characteristic of ionic bonding. Despite
+this, symmetrization remains equally effective, visibly reducing both the local and non local error artifacts.
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_graphene_h_0.13_0z+_abs_unsym_unsym_err_inter_cropped.png}
+        \caption{Unsymmetrized}
+        \label{fig:img1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_graphene_h_0.13_0z+_abs_sym_sym_err_inter_cropped.png}
+        \caption{Symmetrized}
+        \label{fig:img2}
+    \end{subfigure}
+    \caption{Graphene Abs Error for $(V_{\mathrm{ref}}^{(h)}, V^{(h)})$ and $(V_{\mathrm{ref}}^{(h),\mathrm{sym}}, V^{(h),\mathrm{sym}})$ ($ISO = 0.009\,\mathrm{eV}$).}
+    \label{fig:eq_vesta_grid_graphene}
+\end{figure}
+
+In Fig.~\ref{fig:eq_vesta_grid_graphene} Graphene exhibits a spatial error distribution distinct from the
+two bulk samples. In the unsymmetrized view two error contributions are visible. The
+first is the error in the atomic plane itself, appearing as an envelope
+surrounding the Carbon atoms. The second is a pair
+of error layers displaced symmetrically above and below the plane, in the
+vacuum region where no atoms are present. These out of plane layers are an artifact of the Fast Fourier Transform interpolation approach used to construct the reference potential at the given $h$. The potential decays sharply from the atomic plane into the vacuum, and capturing this rapid
+variation through the interpolation approach onto the coarse grid introduces small
+deviations on either side of the plane.
+
+Comparing the two views, symmetrization strongly reduces the in plane error,
+the dense envelope around the atoms in the unsymmetrized view is
+entirely removed in the symmetrized view. The out of plane layers, by contrast,
+are only weakly affected and remain the dominant residual feature. This is
+because they originate from a systematic interpolation difference that is
+symmetric about the atomic plane, rather than from the asymmetric grid noise
+that symmetrization is able to suppress.
+
+Another important parameter that affects the quality and cost of computations is the tolerance for electron density convergence, which determines when the self consistent field cycle stops (See Eq.~\ref{eq:density_criterion}). To examine whether symmetrization improves accuracy without requiring tight density convergence, we take a reference potential at density convergence ($1 \times 10^{-8}$) and analyze the mean absolute and maximum absolute errors for the unsymmetrized and symmetrized potentials at grid spacing $h = 0.2$~\AA{}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/density_mean_abs_err.png}
+    \caption{Mean Abs Error for $(V_{ref}^{(d)}, V^{(d)})$ and $(V_{ref}^{(d), sym}, V^{(d),sym})$ }
+    \label{fig:eq_potential_dens_mean_abs_error}
+\end{figure}
+
+
+In Fig.~\ref{fig:eq_potential_dens_mean_abs_error} for Si and CuCl the mean absoluter error
+increases as the density convergence is relaxed, reflecting the numerical
+approximation errors arising from an insufficiently converged electron
+density. The unsymmetrized and symmetrized curves are essentially
+indistinguishable for both samples, which indicates that symmetrization has
+no material effect on reducing errors that arise from insufficiently
+converged electron density.
+
+For Graphene symmetrization likewise produces no appreciable improvement, the
+unsymmetrized and symmetrized curves coincide throughout. The dependence on
+the density convergence itself differs. The error rises sharply
+between $d=10^{-7}$ and $d=10^{-6}$ and then remains essentially flat across
+the remaining range, indicating that beyond this point relaxing $d$ no longer
+changes the converged state. 
+
+% This is consistent with GPAW's multi criteria
+% termination scheme, in which the self consistent field cycle terminates only
+% once the density, energy and eigenstate criteria are all satisfied, so that
+% once another criterion becomes the limiting one, further relaxation of the
+% density tolerance has no effect.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/density_max_abs_err.png}
+    \caption{Max Abs Error for $(V_{ref}^{(d)}, V^{(d)})$ and $(V_{ref}^{(d), sym}, V^{(d),sym})$ }
+    \label{fig:eq_potential_dens_max_abs_error}
+\end{figure}
+
+Fig.~\ref{fig:eq_potential_dens_max_abs_error} shows the corresponding maximum
+absolute errors. For Si and CuCl the maximum absolute error follows the same
+trend as the mean, increasing as the density convergence is relaxed, and the
+unsymmetrized and symmetrized curves coincide throughout. Symmetrization
+therefore leaves both the average and the worst case error unchanged for the
+bulk samples.
+
+For Graphene the two curves separate. Between $d=10^{-6}$ and $d=10^{-4}$ the
+symmetrized maximum absolute error is roughly a factor of five below the
+unsymmetrized value, and the two only converge again at the loosest
+convergence values. Unlike the mean, which is dominated by the numerous near
+zero vacuum points and shows no benefit from symmetrization, the maximum is
+determined by a single grid point in the atomic plane. The largest error in
+the Graphene potential is asymmetric in character and is therefore suppressed
+by the averaging, whereas the systematic error arising from insufficient
+density convergence is not. Both curves also exhibit the plateau seen in the
+mean, remaining flat once relaxing $d$ no longer changes the converged state.
+
+
+\subsubsection{Displaced Potential}
+Multiple potential measurements are taken, each corresponding to a distinct atomic displacement, and measurements sharing the same grid spacing $h$ are aggregated.
+
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.1\linewidth]{images/symmetry_all/mean_abs_error_eq_disp.png}}
+   \caption{Errors for $(V, V^{sym})$ and $(V^{disp}, V^{disp, sym})$}
+    \label{fig:mean_abs_error_eq_disp_potential_same_grid}
+\end{figure}
+
+In Fig.~\ref{fig:mean_abs_error_eq_disp_potential_same_grid} Si and CuCl the displaced potential
+follows the same trend as the equilibrium potential, with the error
+increasing as the grid spacing $h$ is coarsened. The displaced potential
+exhibits a slightly larger error than the equilibrium potential at each grid
+spacing, which is expected as the atomic displacements introduce additional
+variations in the potential that the grid must resolve.
+
+For Graphene the two curves follow the same trend and are
+identical. This is a
+consequence of the large vacuum region in the Graphene cell. The mean is
+taken over all grid points, the overwhelming majority of which lie in the
+vacuum where the potential is near zero and carry an error that is the same
+whether or not an atom has been displaced. The displacement alters the
+potential only in the atomic plane, which occupies a small fraction of the
+grid points, so its contribution to the mean is diluted by the far more
+numerous vacuum points and the two configurations yield near identical mean
+absolute errors.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=1\linewidth]{images/symmetry/disp_abs_err_3d_histogram.png}
+%     \caption{Absolute error distribution for $(V^{disp}, V^{disp, sym})$}
+%     \label{fig:disp_3d_hist}
+% \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/symmetry_all/eq_2d_heatmap_combined.png}
+    \caption{Absolute Error distribution for $(V^{disp}, V^{disp, sym})$}
+    \label{fig:mean_abs_error_disp_2d_heatmap}
+\end{figure}
+
+From Fig.~\ref{fig:mean_abs_error_disp_2d_heatmap} the absolute error distribution of the displaced configurations closely
+follows that of the equilibrium configurations. For Si and CuCl the error is
+concentrated in the lowest bins at fine grid spacings and broadens into
+higher bins as the grid is coarsened, while for Graphene the occupation
+extends into error bins an order of magnitude higher and decays more
+gradually. This confirms that the symmetrization behaves consistently across
+equilibrium and displaced configurations, and the displacement does not alter the
+overall character of the error distribution.
+
+
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[t]{0.49\textwidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{images/symmetry/mean_abs_error_eq_disp.png} % slight zoom
+%         \label{fig:img1}
+%     \end{subfigure}
+%     \hfill
+%     \begin{subfigure}[t]{0.49\textwidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{images/symmetry/max_abs_error_eq_disp.png} % slight zoom
+%         \label{fig:img2}
+%     \end{subfigure}
+%     \caption{Errors for $(V, V^{sym})$ and $(V^{disp}, V^{disp, sym})$}
+%     \label{fig:eq_disp_sym_effect}
+% \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.1\linewidth]{images/symmetry_all/max_abs_error_eq_disp.png}}
+   \caption{Max Abs Error $(V, V^{sym})$ and $(V^{disp}, V^{disp, sym})$}
+    \label{fig:max_abs_error_eq_disp_potential_same_grid}
+\end{figure}
+
+Fig.~\ref{fig:max_abs_error_eq_disp_potential_same_grid} compares the maximum absolute error
+between the equilibrium and displaced configurations. For all three samples
+the displaced potential exhibits a larger maximum absolute error than the
+equilibrium potential across the range of grid spacings, as the atomic
+displacements introduce sharper local variations in the potential that the
+grid resolves less accurately. For Si and CuCl both configurations retain the
+non monotonic behaviour with dips at the grid spacings commensurate with the
+supercell, the displaced curve following the same shape as the equilibrium
+curve but offset to higher error. In contrast to the mean absolute error,
+where the equilibrium and displaced curves for Graphene were
+indistinguishable, the maximum absolute error separates the two
+configurations. This is because the maximum is a local quantity determined by
+the most poorly resolved point in the atomic plane, which is directly
+affected by the displacement, rather than an average dominated by the
+near zero vacuum region.
+
+% distinct, instead, the symmetrization procedure averages the displaced configurations across multiple equivalent sites, effectively canceling out the coarse grid aliasing. Consequently, at values of $h \geq 0.17$ Å, the displaced potential achieves a lower mean absolute error because the averaging process mitigates the numerical noise that otherwise dominates the equilibrium potential
+
+The maximum absolute error in the displaced potential is consistently higher than in the equilibrium configuration because atomic displacements introduce stronger local variations and sharper potential gradients. These displacement induced features create larger pointwise differences between the unsymmetrized and symmetrized potentials, even though the overall stochastic nature of the maxima remains unchanged.
+
+For further insight into the effect of symmetrization in displaced
+configurations we visualize isosurfaces of the absolute error $(V^{disp},
+V^{disp,sym})$ for the Si and CuCl samples, which reveals where symmetrization
+makes the largest corrections (See Fig.~\ref{fig:disp_vesta_abs_error}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_si_diff_h_0.12_0x-_abs_unsym_sym_err_cropped.png} % slight zoom
+        \caption{Si}
+        \label{fig:img1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.82\linewidth]{images/symmetry_all/vesta_cucl_diff_h_0.12_0x-_abs_unsym_sym_err_cropped.png} % slight zoom
+        \caption{CuCl}
+        \label{fig:img2}
+    \end{subfigure}
+    \caption{Abs Error $(V^{disp}, V^{disp, sym}) \ ISO = 0.0035\ eV$ }
+    \label{fig:disp_vesta_abs_error}
+\end{figure}
+
+In Fig.~\ref{fig:disp_vesta_abs_error} the most prominent feature is the large
+lobe localized around the displaced atom, which is where symmetrization makes
+the largest correction. This localization is expected, as displacing an atom
+breaks the local symmetry and produces sharp changes in the potential around
+that atom which the grid cannot resolve accurately, so the symmetry
+corrections are most apparent there. Beyond the displaced atom, smaller
+scattered regions appear at other atomic sites throughout the cell, these
+distributed corrections arise from long range interactions, in which
+displacing a single atom affects the entire periodic potential and
+configuration. Shown at a common isosurface level, CuCl exhibits more
+extensive corrections than Si, both around the displaced atom and in the
+distributed regions, consistent with the stronger and more extended
+electrostatic interactions of the ionic system established earlier.
+
+\subsection{Force Symmetrization}
+We now apply symmetrization to the atomic forces using
+Eq.~\eqref{eq:observable_symmetrization} and examine its effect on the accuracy and
+degeneracy of the $\Gamma$-point phonon modes. These modes are a suitable
+test case because their frequencies and degeneracies are well established for
+all three samples, allowing both the accuracy of the symmetrized frequencies
+and the restoration of the expected degeneracies to be assessed across the
+ionic and covalent bonding environments considered.
+
+
+
+% CuCl exhibits triply degenerate optical modes (TO/LO), Graphene features in plane (LO/TO) and out of plane (ZO) degeneracies reflecting its hexagonal symmetry, and Silicon displays a triply degenerate optical mode at $\Gamma$
+% y symmetrizing the forces, we investigate whether this procedure can reduce numerical variations and make degenerate vibrational modes apparent, which might otherwise appear split in unsymmetrized calculations. 
+\begin{table}[H]
+\centering
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{c|lccccccccccccccc}
+\hline
+\multirow{2}{*}{\textbf{h (Å)}} & \multirow{2}{*}{\textbf{Mode}} & \multirow{2}{*}{\textbf{Exp Deg.}} & \multirow{2}{*}{\textbf{Exp (cm$^{-1}$)}} & \multicolumn{4}{c}{$d=10^{-6}$} & \multicolumn{4}{c}{$d=10^{-5}$} & \multicolumn{4}{c}{$d=10^{-4}$} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(lr){13-16}
+& & & & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} \\
+\hline
+\multirow{6}{*}{0.12} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.12$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.11$ & 2 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.30$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.03$ & 1 & & & $-0.11$ & 2 & & & 0.00 & 2 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{520--525} & 524.68 & 1 & \multirow{3}{*}{524.75} & \multirow{3}{*}{3} & 527.70 & 1 & \multirow{3}{*}{528.87} & \multirow{3}{*}{3} & 521.80 & 1 & \multirow{3}{*}{522.52} & \multirow{3}{*}{3} \\
+& & & & 524.71 & 1 & & & 528.74 & 1 & & & 522.61 & 1 & & \\
+& & & & 524.87 & 1 & & & 530.18 & 1 & & & 523.16 & 1 & & \\
+\hline
+\multirow{6}{*}{0.13} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.13$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.72$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.27$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.04$ & 1 & & & $-0.03$ & 1 & & & 0.00 & 2 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{520--525} & 524.59 & 1 & \multirow{3}{*}{524.67} & \multirow{3}{*}{3} & 528.21 & 1 & \multirow{3}{*}{529.41} & \multirow{3}{*}{3} & 521.47 & 1 & \multirow{3}{*}{522.24} & \multirow{3}{*}{3} \\
+& & & & 524.63 & 1 & & & 529.79 & 1 & & & 522.35 & 2 & & \\
+& & & & 524.78 & 1 & & & 530.23 & 1 & & & 522.92 & 2 & & \\
+\hline
+\multirow{6}{*}{0.14} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.13$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.73$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.25$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.04$ & 2 & & & $-0.04$ & 2 & & & 0.00 & 2 & & \\
+& & & & 0.00 & 2 & & & 0.00 & 2 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{520--525} & 524.54 & 1 & \multirow{3}{*}{524.73} & \multirow{3}{*}{3} & 528.33 & 1 & \multirow{3}{*}{529.47} & \multirow{3}{*}{3} & 521.17 & 1 & \multirow{3}{*}{522.14} & \multirow{3}{*}{3} \\
+& & & & 524.76 & 1 & & & 529.91 & 1 & & & 522.35 & 2 & & \\
+& & & & 524.90 & 1 & & & 530.18 & 1 & & & 522.91 & 2 & & \\
+\hline
+\multirow{6}{*}{0.20} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.09$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.91$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-0.13$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.01$ & 1 & & & $-0.23$ & 1 & & & $-0.01$ & 2 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{520--525} & 524.40 & 1 & \multirow{3}{*}{524.49} & \multirow{3}{*}{3} & 527.91 & 1 & \multirow{3}{*}{528.94} & \multirow{3}{*}{3} & 519.89 & 1 & \multirow{3}{*}{520.97} & \multirow{3}{*}{3} \\
+& & & & 524.47 & 1 & & & 529.29 & 1 & & & 521.11 & 1 & & \\
+& & & & 524.60 & 1 & & & 529.63 & 1 & & & 521.91 & 1 & & \\
+\hline
+\end{tabular}
+\caption{$\Gamma$-point phonon frequencies for Si.}
+\label{tab:phonon_gamma_si}
+\end{table}
+
+In Table~\ref{tab:phonon_gamma_si} the unsymmetrized frequencies show artificial
+splitting within both the acoustic and optical modes, which are
+expected to be threefold degenerate. In each case the three frequencies take
+slightly different values, giving a degeneracy of one where a degeneracy of
+three is expected. Symmetrization eliminates this splitting across all grid
+spacings and density convergence values, collapsing each group to a single
+frequency with the correct threefold degeneracy. Thus
+symmetrization enforces the exact degeneracy structure required by the point
+group symmetry, removing the numerical noise responsible for the artificial
+splitting.
+
+However symmetrization does not improve the quantitative accuracy of the
+frequencies. The symmetrized optical frequency is the average of
+the three unsymmetrized values, and it inherits whatever systematic error is
+present in the underlying calculation. The optical frequency lies within or
+close to the experimental range of $520 - 525 \ cm^{-1}$ throughout, but its
+variation is governed by the grid spacing and the density convergence rather
+than by symmetrization. At $d=10^{-6}$ the symmetrized optical frequency is
+stable near $524.5 - 524.8 \ cm^{-1}$ across all grid spacings, while relaxing
+the density convergence to $d=10^{-4}$ shifts it downward to
+$520.9 - 522.5 \ cm^{-1}$. The acoustic modes remain at zero frequency after
+symmetrization, as required for the translational modes at $\Gamma$, with the
+small negative (imaginary) values in the unsymmetrized data likewise removed.
+
+\begin{table}[H]
+\centering
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{c|lccccccccccccccc}
+\hline
+\multirow{2}{*}{\textbf{h (Å)}} & \multirow{2}{*}{\textbf{Mode}} & \multirow{2}{*}{\textbf{Exp Deg.}} & \multirow{2}{*}{\textbf{Exp (cm$^{-1}$)}} & \multicolumn{4}{c}{$d=10^{-6}$} & \multicolumn{4}{c}{$d=10^{-5}$} & \multicolumn{4}{c}{$d=10^{-4}$} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(lr){13-16}
+& & & & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} \\
+\hline
+\multirow{6}{*}{0.12} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.27$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-7.76$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-20.94$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.26$ & 1 & & & $-6.47$ & 1 & & & $-2.32$ & 1 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{160--200} & 134.85 & 1 & \multirow{3}{*}{136.06} & \multirow{3}{*}{3} & 156.29 & 1 & \multirow{3}{*}{165.03} & \multirow{3}{*}{3} & 125.98 & 1 & \multirow{3}{*}{170.06} & \multirow{3}{*}{3} \\
+& & & & 136.35 & 1 & & & 165.21 & 1 & & & 183.95 & 1 & & \\
+& & & & 136.97 & 1 & & & 173.45 & 1 & & & 193.64 & 1 & & \\
+\hline
+\multirow{6}{*}{0.13} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.26$ & 2 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-7.69$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-21.97$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.26$ & 2 & & & $-6.44$ & 1 & & & $-1.09$ & 1 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{160--200} & 134.39 & 1 & \multirow{3}{*}{135.39} & \multirow{3}{*}{3} & 154.30 & 1 & \multirow{3}{*}{163.18} & \multirow{3}{*}{3} & 125.16 & 1 & \multirow{3}{*}{168.17} & \multirow{3}{*}{3} \\
+& & & & 135.81 & 1 & & & 163.91 & 1 & & & 180.88 & 1 & & \\
+& & & & 135.95 & 1 & & & 171.21 & 1 & & & 192.21 & 1 & & \\
+\hline
+\multirow{6}{*}{0.14} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.22$ & 2 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-9.59$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-21.09$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.22$ & 2 & & & $-7.86$ & 1 & & & $-1.75$ & 1 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{160--200} & 134.91 & 1 & \multirow{3}{*}{136.21} & \multirow{3}{*}{3} & 153.56 & 1 & \multirow{3}{*}{164.96} & \multirow{3}{*}{3} & 114.20 & 1 & \multirow{3}{*}{164.14} & \multirow{3}{*}{3} \\
+& & & & 136.05 & 1 & & & 164.27 & 1 & & & 178.46 & 1 & & \\
+& & & & 137.66 & 1 & & & 176.71 & 1 & & & 190.75 & 1 & & \\
+\hline
+\multirow{6}{*}{0.20} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.22$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-8.01$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-21.67$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.20$ & 1 & & & $-6.67$ & 1 & & & $-1.66$ & 1 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& \multirow{3}{*}{O} & \multirow{3}{*}{3} & \multirow{3}{*}{160--200} & 131.25 & 1 & \multirow{3}{*}{132.44} & \multirow{3}{*}{3} & 150.16 & 1 & \multirow{3}{*}{159.07} & \multirow{3}{*}{3} & 120.76 & 1 & \multirow{3}{*}{160.87} & \multirow{3}{*}{3} \\
+& & & & 132.76 & 1 & & & 160.28 & 1 & & & 170.69 & 1 & & \\
+& & & & 133.30 & 1 & & & 166.67 & 1 & & & 185.45 & 1 & & \\
+\hline
+\end{tabular}
+\caption{$\Gamma$-point phonon frequencies for CuCl.}
+\label{tab:phonon_gamma_cucl}
+\end{table}
+
+From Table~\ref{tab:phonon_gamma_cucl} the $\Gamma$-point unsymmetrized phonon
+frequencies for CuCl also exhibit
+artificial splitting within the acoustic and optical modes, and
+symmetrization restores the correct threefold degeneracy across all grid
+spacings and density convergence values. The degeneracy restoration is
+therefore robust to the change in chemical environment from covalent to ionic
+bonding.
+
+However, the accuracy behavior differs from that of Si. The CuCl
+optical frequency is strongly dependent on the density convergence, and it is
+this dependence, not symmetrization, that determines whether the frequency
+falls within the experimental range. At $h=0.12$~\AA{} the symmetrized optical
+frequency increases from $136.1\ cm^{-1}$ at $d=10^{-6}$ to $170.1\ cm^{-1}$ at
+$d=10^{-4}$, a shift of roughly $34\ cm^{-1}$ that brings the frequency into the experimental range of $160 - 200 \ cm^{-1}$. This is
+counterintuitive, as the tighter density convergence would normally yield a more accurate and experimentally aligned value compared to a loose density setting. The reason is not obvious, particularly as the density
+convergence parameter acts in conjunction with the energy and eigenstate
+criteria in \textbf{GPAW}'s termination scheme, so that varying it changes the
+converged state as a whole rather than the density alone.
+
+The grid spacing behaves as expected. At $d=10^{-4}$ the symmetrized
+optical frequency decreases from $170.1\ cm^{-1}$ at $h=0.12$~\AA{} to
+$160.9 \ cm^{-1}$ at $h=0.20$~\AA, so that the finer grid, gives the frequency closer to the centre of the experimental range. In all cases this behaviour is governed by the convergence parameters and not
+by symmetrization, which restores the degeneracy but leaves the systematic
+frequency error unchanged.
+
+
+\begin{table}[H]
+\centering
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{c|lccccccccccccccc}
+\hline
+\multirow{2}{*}{\textbf{h (Å)}} & \multirow{2}{*}{\textbf{Mode}} & \multirow{2}{*}{\textbf{Exp Deg.}} & \multirow{2}{*}{\textbf{Exp (cm$^{-1}$)}} & \multicolumn{4}{c}{$d=10^{-6}$} & \multicolumn{4}{c}{$d=10^{-5}$} & \multicolumn{4}{c}{$d=10^{-4}$} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(lr){13-16}
+& & & & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} & \textbf{(cm$^{-1}$)} & \textbf{Deg} & \textbf{Sym (cm$^{-1}$)} & \textbf{Sym Deg} \\
+\hline
+\multirow{10}{*}{0.12} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.07$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-1.58$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-3.39$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & 0.00 & 2 & & & 0.00 & 2 & & & $-0.01$ & 1 & & \\
+& & & & 0.00 & 2 & & & 0.00 & 2 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& ZO & 1 & 800--900 & 847.69 & 1 & 847.69 & 1 & 843.60 & 1 & 843.60 & 1 & 832.03 & 1 & 832.02 & 1 \\
+\cline{2-16}
+& \multirow{2}{*}{LO/TO} & \multirow{2}{*}{2} & \multirow{2}{*}{1580--1620} & 1622.98 & 1 & 1626.98 & 1 & 1622.57 & 1 & 1626.53 & 1 & 1620.57 & 1 & 1624.51 & 1 \\
+& & & & 1639.15 & 1 & 1635.18 & 1 & 1638.98 & 1 & 1635.06 & 1 & 1637.51 & 1 & 1633.60 & 1 \\
+\hline
+\multirow{10}{*}{0.13} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.07$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-1.64$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-3.32$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & 0.00 & 2 & & & 0.00 & 2 & & & 0.00 & 2 & & \\
+& & & & 0.00 & 2 & & & 0.00 & 2 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& ZO & 1 & 800--900 & 847.71 & 1 & 847.71 & 1 & 843.63 & 1 & 843.63 & 1 & 832.09 & 1 & 832.09 & 1 \\
+\cline{2-16}
+& \multirow{2}{*}{LO/TO} & \multirow{2}{*}{2} & \multirow{2}{*}{1580--1620} & 1623.31 & 1 & 1627.34 & 1 & 1622.98 & 1 & 1626.96 & 1 & 1620.97 & 1 & 1624.88 & 1 \\
+& & & & 1639.39 & 1 & 1635.39 & 1 & 1639.21 & 1 & 1635.26 & 1 & 1637.61 & 1 & 1633.73 & 1 \\
+\hline
+\multirow{10}{*}{0.14} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.21$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-1.50$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-3.29$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.02$ & 1 & & & $-0.01$ & 1 & & & $-0.02$ & 2 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 2 & & \\
+\cline{2-16}
+& ZO & 1 & 800--900 & 847.67 & 1 & 847.67 & 1 & 843.58 & 1 & 843.58 & 1 & 832.21 & 1 & 832.20 & 1 \\
+\cline{2-16}
+& \multirow{2}{*}{LO/TO} & \multirow{2}{*}{2} & \multirow{2}{*}{1580--1620} & 1622.78 & 1 & 1627.06 & 1 & 1622.40 & 1 & 1626.61 & 1 & 1620.48 & 1 & 1624.56 & 1 \\
+& & & & 1639.59 & 1 & 1635.35 & 1 & 1639.38 & 1 & 1635.21 & 1 & 1637.55 & 1 & 1633.50 & 1 \\
+\hline
+\multirow{10}{*}{0.20} & \multirow{3}{*}{A} & \multirow{3}{*}{3} & \multirow{3}{*}{0} & $-0.41$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-1.70$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} & $-3.15$ & 1 & \multirow{3}{*}{0.00} & \multirow{3}{*}{3} \\
+& & & & $-0.02$ & 1 & & & $-0.03$ & 1 & & & $-0.04$ & 1 & & \\
+& & & & 0.00 & 1 & & & 0.00 & 1 & & & 0.00 & 1 & & \\
+\cline{2-16}
+& ZO & 1 & 800--900 & 846.59 & 1 & 846.59 & 1 & 842.50 & 1 & 842.50 & 1 & 831.97 & 1 & 831.97 & 1 \\
+\cline{2-16}
+& \multirow{2}{*}{LO/TO} & \multirow{2}{*}{2} & \multirow{2}{*}{1580--1620} & 1621.02 & 1 & 1625.76 & 1 & 1620.59 & 1 & 1625.26 & 1 & 1618.39 & 1 & 1622.93 & 1 \\
+& & & & 1639.47 & 1 & 1634.78 & 1 & 1639.26 & 1 & 1634.62 & 1 & 1637.31 & 1 & 1632.82 & 1 \\
+\hline
+\end{tabular}
+\caption{$\Gamma$-point phonon frequencies for Graphene.}
+\label{tab:phonon_gamma_graphene}
+\end{table}
+
+Similarily in Table~\ref{tab:phonon_gamma_graphene} symmetrization restores
+the threefold degeneracy of the acoustic modes at zero frequency across all
+grid spacings and density convergence values, and the non degenerate ZO mode
+is left unchanged. However, the in plane optical modes behave
+differently. This pair is expected to be doubly degenerate, yet after symmetrization the two modes remain split, for example
+$1627.0 \ cm^{-1}$ and $1635.2 \ cm^{-1}$ at $h=0.12$~\AA{} and $d=10^{-6}$.
+Symmetrization therefore fails to restore this degeneracy.
+
+This failure is a consequence of the restriction on the symmetry operations
+described in Sec.~\ref{sec:symmetry}. The degeneracy of the in plane optical
+modes is enforced by the hexagonal symmetry operations that mix the in plane
+components, and these are precisely the operations excluded by the requirement
+that a symmetry operation map each signed Cartesian axis onto another signed
+Cartesian axis. A $60^{\circ}$ in plane rotation maps the $x$ axis onto a
+combination of the $x$ and $y$ axes and is therefore not retained. The
+retained operation set relates the three acoustic modes and leaves the ZO mode
+invariant, but it does not contain the operations needed to relate the two in
+plane optical modes to one another, so their degeneracy cannot be enforced.
+
+As with the other samples, the accuracy of the frequencies is governed by the
+grid spacing and density convergence rather than by symmetrization. The
+in plane optical frequencies are relatively stable across both parameters,
+lying in the range $1623-1635\ cm^{-1}$, slightly above the experimental
+range of $1580-1620\ cm^{-1}$, and the ZO frequency decreases modestly from
+about $848$ to $832 \ cm^{-1}$ as the density convergence is relaxed. Graphene is
+thus the least sensitive of the three samples to the convergence parameters and is also the one for which symmetrization is least effective.
+
+
+\section{Electron-Phonon Coupling}
+
+\subsection{k-point Convergence}
+\label{subsec:kpoint_convergence}
+
+The Electron-Phonon Coupling matrix is computed in the atomic orbital (LCAO)
+basis over a mesh of k-points, and the sampling density of this mesh determines
+the accuracy of the resulting matrix. Before the coupling matrix can be used in
+subsequent calculations, the sampling density required for a converged result
+must be established. We consider a Graphene configuration with $3 \times 3 \times 1$ supercell of the two atom primitive cell, giving $N_{\text{atoms}} = 18$
+atoms. The LCAO basis is \texttt{dzp}, which assigns to each Carbon atom two
+$s$ orbitals, two sets of three $p$ orbitals and one set of five $d$
+polarization orbitals,
+%
+\begin{equation}
+    n_{ao} = \underbrace{2 \times 1}_{s} + \underbrace{2 \times 3}_{p}
+           + \underbrace{1 \times 5}_{d} = 13
+\end{equation}
+%
+basis functions per atom. The total number of basis functions in the supercell
+is therefore
+%
+\begin{equation}
+    N_{ao} = N_{\text{atoms}} \times n_{ao} = 18 \times 13 = 234
+\end{equation}
+%
+and the coupling matrix has dimension $N_{ao} \times N_{ao} = 234 \times 234$
+for each q-point. All results shown are for a single displaced atom and
+displacement direction, the remaining atoms and directions were also examined
+and exhibit the same behaviour.
+
+Meshes of the form $(n, n, 1)$ were tested for $n = 3, 4, \ldots, 9, 12$, using
+Monkhorst-Pack sampling throughout. Whether the mesh includes the $\Gamma$
+point depends on the parity of $n$, odd values of $n$ produce a mesh containing
+$\Gamma$, while even values produce a mesh that is shifted and never samples
+$\Gamma$ directly. The meshes are therefore divided into two series, the odd
+meshes ($3, 5, 7, 9$) and the even meshes ($4, 6, 8, 12$), so that the effect
+of including $\Gamma$ can be distinguished from the effect of mesh density
+alone. For each mesh the coupling matrix is averaged over its q-points to give
+a single representative matrix at that sampling density.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.2\linewidth]{images/coupling/gra_thesis_figA_raw_progression.png}}
+    \caption{q-averaged coupling matrix $|g_{sqMM}|$ for each k-point mesh, $\Gamma$ shifted (top) and $\Gamma$ centered (bottom) series, ordered sparsest to densest.}
+    \label{fig:kpts_raw_progression}
+\end{figure}
+
+The q-averaged coupling matrix is shown in Fig.~\ref{fig:kpts_raw_progression}
+for every sampled mesh density, ordered from sparsest to densest, for both the
+$\Gamma$ shifted and $\Gamma$ centered series. The matrices are visually
+indistinguishable across the full range tested in each series, the same block
+structure and relative magnitudes appear at $(4,4,1)$ as at $(12,12,1)$, and
+likewise from $(3,3,1)$ through $(9,9,1)$. This is a first indication that the
+coupling matrix converges rapidly with respect to k-point sampling density.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.2\linewidth]{images/coupling/gra_thesis_figB_methods.png}}
+    \caption{Structure of the coupling matrix. Left, the full $234 \times 234$ matrix with supercell replicas $(i,j)$ labelled. Right, the $(0,0)$ unit cell block with orbital character labelled for both sublattice atoms.}
+    \label{fig:kpts_methods}
+\end{figure}
+
+Before quantifying this, it is useful to establish what the structure of the
+matrix represents. Each row and column corresponds to one atomic orbital in the
+\texttt{dzp} basis, grouped first by which of the 18 atoms it belongs to and
+further by which of the nine repeated primitive cells that atom occupies. The
+left panel of Fig.~\ref{fig:kpts_methods} shows the full matrix with the
+supercell replicas $(i,j)$ labelled, and the right panel zooms into the
+highlighted $(0,0)$ block, the two sublattice atoms A and B of a single
+primitive cell, with every orbital labelled by its angular character. The
+matrix therefore has a nested block structure, a $9 \times 9$ grid of
+$26 \times 26$ unit cell blocks, each divided into a $2 \times 2$ arrangement
+of $13 \times 13$ atom blocks. The checkerboard pattern visible at the orbital
+level is a consequence of the mirror symmetry of the Graphene plane, orbitals
+of opposite parity about the sheet, such as the in plane $s$ and $p$ orbitals
+and the out of plane $p_z$, do not couple.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\linewidth][c]{%
+      \includegraphics[width=1.2\linewidth]{images/coupling/gra_thesis_figC_diff_from_densest.png}}
+    \caption{Absolute difference between each mesh and the densest mesh in its series, $\Gamma$ shifted (top) and $\Gamma$ centered (bottom). The colour scale is restricted to the top decile of entries.}
+    \label{fig:kpts_diff_from_densest}
+\end{figure}
+
+Fig.~\ref{fig:kpts_diff_from_densest} quantifies the convergence suggested by
+Fig.~\ref{fig:kpts_raw_progression}. Each panel shows the absolute difference
+between a given mesh and the densest mesh tested in its series, $(12,12,1)$ for
+the $\Gamma$ shifted series and $(9,9,1)$ for the $\Gamma$ centered series. The
+densest mesh computed is used as the reference in place of the infinite
+sampling limit, which cannot be evaluated directly. The majority of matrix
+entries show negligible difference at every mesh density tested, so the colour
+scale is restricted to the top decile of entries, the small fraction of orbital
+pairs that still carry a visible difference, in order to keep the trend across
+mesh densities legible. Within that fraction the peak difference decreases by
+roughly a factor of three with each successive mesh, and this holds in both the
+$\Gamma$ centered and $\Gamma$ shifted series.
+
+The convergence is therefore rapid. By the second mesh in each series, the
+difference from the densest mesh is already close to its floor and subsequent
+meshes are nearly indistinguishable from one another. The behaviour is
+consistent between the $\Gamma$ centered and $\Gamma$ shifted series, which
+indicates that it is governed by the sampling density rather than by whether
+$\Gamma$ itself is included. The block structure of the matrix, both the
+pattern of which atom pairs couple and the mirror symmetry selection rule at
+the orbital level, is stable across all mesh densities tested, only the fine
+numerical values refine with denser sampling.
+
+% \subsection{Research Questions}
+% In light of the stipulated research objectives, the following research questions are posed
+
+% \begin{enumerate}
+%     \item How do the \textbf{EPC} matrix elements for sample materials obtained from the GPAW implementation compare to values in literature ?
+%     \item  How do the values for Raman Spectra computations for sample material compare to literature values ?
+% \end{enumerate}
+
+%\chapter{}
+
+
+
+% \appendix
+% \chapter{Extra Stuff}\label{app:extra}
+% \section{What is an appendix?}\label{app:whatis}
+% An appendix is useful when there is information that you need to include, but breaks the flow of your document, e.g. a large number of figures/tables may need to be shown, but maybe only one needs to be in the text and the rest are just included for completeness.
+
+\nocite{*}
+\newpage
+\bibliography{references}%\addcontentsline{toc}{chapter}{References}
+\end{document}
